@@ -1,0 +1,91 @@
+# This file contains metadata for the Street Smart QGIS plugin.
+
+[general]
+name=Street Smart
+qgisMinimumVersion=3.44.0
+qgisMaximumVersion=4.99.99
+supportsQt6=True
+description=View and explore Cyclomedia Street Smart 360° panorama imagery directly in QGIS.
+version=4.2.0
+author=Cyclomedia
+email=info-us@cyclomedia.com
+
+about=This plugin integrates Cyclomedia Street Smart imagery into your QGIS workflow. It gives access to:
+
+      - Atlas Recording WFS: Automatically add the Atlas Recording WFS layer to your current project for locating panorama positions.
+      - Panorama Viewer: Launch the interactive Street Smart 360° panorama viewer in an external window for navigation, measurement, and digitizing.
+      - Cross-platform viewer: Uses WebView2 on Windows, WKWebView on macOS, and QtWebEngine on Linux.
+      - Flexible authentication: Supports Cyclomedia OAuth and username/password authentication.
+      - Latest API: Uses Street Smart API v26.3 for current features and stability.
+
+      Compatibility: QGIS 3.44 LTR and QGIS 4.x. Tested on Windows, macOS, and Ubuntu Linux 26.04 LTS. On Linux the viewer needs PyQt6 QtWebEngine (Ubuntu/Debian: python3-pyqt6.qtwebengine), also when QGIS itself is a Qt5 build.
+
+      First-time setup: The plugin prepares its viewer dependency in the background. On macOS, a non-QGIS Python 3.10 or newer installation is required to create the viewer environment.
+
+      For product documentation and support, visit: https://www.cyclomedia.com/en-us/support
+
+      Credits: this plugin was originally developed by Merkator B.V. (https://github.com/merkatorgis/streetsmart-qgis-plugin), who hold copyright in the original work. Cyclomedia Technology B.V. hold copyright for version 4.0.0 and above.
+
+      Licensing: this plugin is free software under the GNU General Public License version 3. Version 4.0.0 is a modified version of Merkator's 3.3.1; the changes are listed in CHANGES.md. Bundled third-party components are listed in THIRD_PARTY_LICENSES.md. The Cyclomedia and Street Smart names and logos are trademarks and are not covered by the GPL; see NOTICE.md.
+# End of mandatory metadata
+
+# Recommended items:
+
+hasProcessingProvider=no
+# Uncomment the following line and add your changelog:
+changelog=4.2.0 (2026-11-12)
+      - Support for QGIS 3.44 LTR and QGIS 4.x
+      - Faster panorama viewer start-up with a progress indicator
+      - Context-aware toolbar: tools are enabled when they can be used
+      - Improved viewer rendering on Linux systems and virtual machines without GPU acceleration
+      - Sign-in and session renewal use the QGIS network configuration, including proxies and certificates
+      - Credentials are applied at request time and are not saved in QGIS project files
+      - Enhanced security for communication between QGIS and the panorama viewer
+      - Logs and viewer data are stored in a per-user location
+      - Updated default OAuth client configuration; some users may be asked to sign in once
+      - Plugin updates take effect without restarting QGIS
+      - Performance and stability improvements for map navigation, overlays, and settings
+      - Updated Dutch and German translations and documentation
+
+      4.1.0 (2026-09-16)
+      - Requires QGIS 4.0 or newer; the Qt6 build of QGIS 3.44 is no longer supported
+      - Bumped the Street Smart API from v25.7 to v26.3, with a new OAuth client id
+      - Fixed measurements being lost on layers without a Z dimension, and Height-tool measurements being discarded
+      - Added a message when a measurement isn't saved (tool not armed, or the wrong layer type)
+      - Added Street-Smart-branded toolbar icons
+      - Improved handling of sensitive information in log files
+      - Stability improvements for command handling and logging
+
+      4.0.0 (2026-08-01)
+      - Added QGIS 4.2.0 and QGIS 3.44 Qt6 compatibility
+      - Added support for Windows, macOS, and Ubuntu Linux 26.04 LTS
+      - Replaced the legacy CEF viewer with native WebView2/WKWebView hosts and QtWebEngine on Linux
+      - Added OAuth login in the plugin settings, including viewer and Atlas Recording WFS authentication
+      - Added automatic startup refresh and repair for saved OAuth WFS layers
+      - Removed the geojson and shapely runtime dependencies
+      - Added native Street Smart application identity and icons for the viewer and login window
+      - Added QGIS proxy handoff for the panorama viewer and OAuth login, including SOCKS5
+      - Refreshed the documentation and Cyclomedia branding
+
+# Tags are comma separated with spaces allowed
+tags=cyclomedia, street smart, cyclorama, panorama, qgis
+
+
+homepage=https://www.cyclomedia.com/en-us/products/street-smart
+repository=https://github.com/cyclomedia/streetsmart-qgis-plugin-public
+tracker=https://www.cyclomedia.com/en-us/servicedesk-contact-streetsmart
+
+
+category=Web
+icon=./i18n/streetsmartedited.png
+
+# experimental flag
+experimental=False
+
+# deprecated flag (applies to the whole plugin, not just a single version)
+deprecated=False
+
+# Category of the plugin: Raster, Vector, Database or Web
+
+# If the plugin can run on QGIS Server.
+server=False

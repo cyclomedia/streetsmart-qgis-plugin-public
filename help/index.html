@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Documentation for the Cyclomedia Street Smart plugin for QGIS.">
+  <title>Street Smart for QGIS — Documentation</title>
+  <link rel="icon" type="image/png" href="_static/favicon.png">
+  <link rel="stylesheet" href="_static/haiku.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="index.html"><img class="brand-logo" src="_static/cyclomedia-logo.svg" alt="Cyclomedia"></a>
+    <h1>Street Smart for QGIS</h1>
+    <h2>Bring Cyclomedia imagery, measurements, and map context into your QGIS workflow.</h2>
+  </header>
+  <nav class="topnav" aria-label="Documentation">
+    <p><a href="index.html" aria-current="page">Overview</a><a href="usage/installation.html">Installation</a><a href="usage/user_manual.html">User guide</a><a href="usage/known_issues.html">Known issues</a></p>
+  </nav>
+  <main class="content">
+    <section>
+      <p class="eyebrow">Desktop integration</p>
+      <h1>Explore the outside world without leaving QGIS</h1>
+      <p class="lead">Open Street Smart panoramas from the map, inspect Cyclomedia recordings, show your own vector data in the viewer, and turn image measurements into QGIS features.</p>
+
+      <div class="card-grid">
+        <article class="card">
+          <h2>Install</h2>
+          <p>Check supported QGIS builds and the short platform-specific setup notes.</p>
+          <a href="usage/installation.html">Installation guide →</a>
+        </article>
+        <article class="card">
+          <h2>Get started</h2>
+          <p>Sign in, add the recording layer, open a panorama, and work with overlays or measurements.</p>
+          <a href="usage/user_manual.html">User guide →</a>
+        </article>
+        <article class="card">
+          <h2>Troubleshoot</h2>
+          <p>Find practical guidance for first-time setup, authentication, proxies, and Linux graphics issues.</p>
+          <a href="usage/known_issues.html">Known issues →</a>
+        </article>
+      </div>
+
+      <h2>Verified compatibility</h2>
+      <table class="support-matrix">
+        <thead><tr><th>Operating system</th><th>QGIS versions tested</th><th>Viewer engine</th></tr></thead>
+        <tbody>
+          <tr><td>Windows</td><td>3.44 LTR, 4.2</td><td>Microsoft Edge WebView2</td></tr>
+          <tr><td>macOS</td><td>3.44 LTR, 4.2</td><td>WKWebView</td></tr>
+          <tr><td>Ubuntu Linux 26.04 LTS</td><td>3.44 LTR, 4.2</td><td>Qt WebEngine (PyQt6)</td></tr>
+        </tbody>
+      </table>
+      <div class="note"><p><strong>QGIS 3.44 LTR or QGIS 4.x is required.</strong> Releases older than QGIS 3.44 are not supported.</p></div>
+
+      <h2>What the plugin provides</h2>
+      <ul>
+        <li>An Atlas Recording WFS layer for finding available Cyclomedia recordings.</li>
+        <li>A standalone Street Smart panorama window synchronized with the QGIS map canvas.</li>
+        <li>OAuth or username/password authentication, with no credentials stored in QGIS project files.</li>
+        <li>QGIS vector overlays in Street Smart and measurement capture into editable vector layers.</li>
+        <li>Use of the QGIS network settings, including proxies and company certificates, plus custom Cyclomedia endpoints for managed environments.</li>
+      </ul>
+    </section>
+  </main>
+  <nav class="bottomnav" aria-label="Next page"><p><a href="usage/installation.html">Next: Installation →</a></p></nav>
+  <footer class="footer">© 2026 Cyclomedia · Street Smart for QGIS documentation</footer>
+</body>
+</html>

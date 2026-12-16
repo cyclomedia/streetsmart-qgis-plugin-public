@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Known issues and troubleshooting for the Cyclomedia Street Smart QGIS plugin.">
+  <title>Known issues — Street Smart for QGIS</title>
+  <link rel="icon" type="image/png" href="../_static/favicon.png">
+  <link rel="stylesheet" href="../_static/haiku.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../_static/cyclomedia-logo.svg" alt="Cyclomedia"></a>
+    <h1>Known issues</h1>
+    <h2>Platform-specific guidance and practical recovery steps.</h2>
+  </header>
+  <nav class="topnav" aria-label="Documentation">
+    <p><a href="../index.html">Overview</a><a href="installation.html">Installation</a><a href="user_manual.html">User guide</a><a href="known_issues.html" aria-current="page">Known issues</a></p>
+  </nav>
+  <main class="content">
+    <section>
+      <p class="eyebrow">Troubleshooting</p>
+      <h1>Start with the symptom</h1>
+
+      <h2>A toolbar button is greyed out</h2>
+      <p>This is expected. <strong>Select Cyclorama point</strong> needs a <code>CycloMedia Recording</code> layer in the project; choose <strong>Add Atlas Recording WFS</strong> first. <strong>Add Overlay layers to Panorama Viewer</strong> and <strong>Start Measure</strong> need an open panorama viewer.</p>
+
+      <h2>The viewer does not open</h2>
+      <ul>
+        <li>Wait for first-time background setup to finish, then try again.</li>
+        <li>Open the plugin settings and confirm that authentication is complete.</li>
+        <li>On macOS, make sure a non-QGIS Python 3.10 or newer is installed, for example from python.org or Homebrew. Apple's built-in Python 3.9 is not sufficient.</li>
+        <li>On Linux, make sure PyQt6 Qt WebEngine is installed (Ubuntu/Debian: <code>python3-pyqt6.qtwebengine</code>). It is needed with QGIS 3.44 LTR as well as QGIS 4.</li>
+      </ul>
+
+      <h2>The plugin reports an error from an older version after an upgrade</h2>
+      <p>QGIS may be loading an old copy of the plugin. In <strong>Plugins → Manage and Install Plugins… → Installed</strong>, select Street Smart and check its installed version and folder. Remove any other unpacked <code>street_smart</code> folders, and any extra plugin path that points to them (<strong>Settings → Options → System</strong>), then restart QGIS and install the release ZIP again.</p>
+
+      <h2>I am asked to sign in again after upgrading</h2>
+      <p>Installations that used the OAuth Client ID of version 4.0.0 or earlier are moved to the current Client ID once, which requires a new sign-in. Custom Client IDs supplied by your organization are not changed.</p>
+
+      <h2>The recording layer loads through a proxy, but the viewer does not</h2>
+      <p>Close the panorama window, check the HTTP or SOCKS5 proxy in the QGIS network settings, then open a panorama again. The effective QGIS proxy is passed to each viewer and OAuth login window when it starts. These standalone windows do not yet support proxies that require a username and password.</p>
+
+      <h2>The viewer is blank on Linux</h2>
+      <p>On virtual machines and other systems without GPU acceleration, the viewer detects the software renderer at startup and adjusts its settings automatically. If the window still stays blank—for example with some older NVIDIA drivers—Chromium software rendering can be forced with the following line in a file named <code>viewer_env</code> beside the plugin files:</p>
+      <p><code>STREETSMART_CHROMIUM_FLAGS=--no-sandbox --enable-logging=stderr --log-level=2 --disable-gpu --enable-unsafe-swiftshader</code></p>
+      <div class="warning"><p>This workaround shifts rendering to the CPU and can reduce performance. It is intended for machines where the normal GPU path produces a blank or unmapped viewer.</p></div>
+
+      <h2>OAuth login works, but a later viewer start does not</h2>
+      <p>Sign out and log in again. On the Cyclomedia consent screen, select <strong>Allow offline access</strong>; without it, the identity server does not issue the refresh token needed across viewer and QGIS restarts. The plugin warns you right after signing in when offline access was not granted.</p>
+
+      <h2>Sign-in fails behind a company proxy or SSL inspection</h2>
+      <p>Sign-in requests use the QGIS network settings. Check the proxy under <strong>Settings → Options → Network</strong>, and make sure your organization's root certificate is available to QGIS (<strong>Settings → Options → Authentication</strong>, certificate manager).</p>
+
+      <h2>No recordings are visible</h2>
+      <ul>
+        <li>Zoom to 1:5,000 or closer.</li>
+        <li>Confirm that the <code>CycloMedia Recording</code> layer is enabled and valid.</li>
+        <li>Check authentication and the configured Recordings WFS URL.</li>
+        <li>Review proxy or firewall rules if your organization filters outbound HTTPS traffic. Restart the panorama window after changing the QGIS proxy.</li>
+      </ul>
+
+      <h2>Historical imagery and recording points differ</h2>
+      <p>Choosing an older image from the Street Smart timeline does not change the Atlas Recording WFS layer to the same historical date. The QGIS layer continues to show the recordings returned by its current filter.</p>
+
+      <h2>A new layer or measurement is not visible as an overlay</h2>
+      <p>Toggle <strong>Add Overlay layers to Panorama Viewer</strong> off and on, or move to another panorama so the nearby features are sent again.</p>
+
+      <h2>A measurement was not added to the layer</h2>
+      <p>Check the QGIS message bar. Common causes are that <strong>Start Measure</strong> was not active, or that the measured shape does not match the geometry type of the active layer. Select a matching editable layer, turn on <strong>Start Measure</strong>, and measure again.</p>
+
+      <h2>Diagnostics for support</h2>
+      <p>Plugin and viewer logs are stored in a per-user <code>logs</code> folder:</p>
+      <ul>
+        <li><strong>Windows:</strong> <code>%LOCALAPPDATA%\streetsmart-qgis\logs</code></li>
+        <li><strong>macOS:</strong> <code>~/Library/Application Support/streetsmart-qgis/logs</code></li>
+        <li><strong>Linux:</strong> <code>~/.local/share/streetsmart-qgis/logs</code></li>
+      </ul>
+      <p>If that folder cannot be created, the logs are written to the operating system's temporary folder instead. Look for <code>streetsmart_debug.log</code>, <code>streetsmart.log</code>, and <code>streetsmart_*_output.log</code>. Review logs for sensitive information before sharing them.</p>
+      <p>For account or service help, visit <a href="https://www.cyclomedia.com/en-us/support">Cyclomedia Street Smart Support</a>.</p>
+    </section>
+  </main>
+  <nav class="bottomnav" aria-label="Page navigation"><p><a href="user_manual.html">← User guide</a><a href="../index.html">Back to overview</a></p></nav>
+  <footer class="footer">© 2026 Cyclomedia · Street Smart for QGIS documentation</footer>
+</body>
+</html>

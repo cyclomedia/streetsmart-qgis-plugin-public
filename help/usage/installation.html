@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Install the Cyclomedia Street Smart plugin on QGIS 3.44 LTR or QGIS 4.x.">
+  <title>Installation — Street Smart for QGIS</title>
+  <link rel="icon" type="image/png" href="../_static/favicon.png">
+  <link rel="stylesheet" href="../_static/haiku.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../_static/cyclomedia-logo.svg" alt="Cyclomedia"></a>
+    <h1>Installation</h1>
+    <h2>Supported platforms, QGIS versions, dependencies, and network access.</h2>
+  </header>
+  <nav class="topnav" aria-label="Documentation">
+    <p><a href="../index.html">Overview</a><a href="installation.html" aria-current="page">Installation</a><a href="user_manual.html">User guide</a><a href="known_issues.html">Known issues</a></p>
+  </nav>
+  <main class="content">
+    <section>
+      <p class="eyebrow">Before you begin</p>
+      <h1>Requirements</h1>
+      <table class="support-matrix">
+        <thead><tr><th>Operating system</th><th>Verified QGIS builds</th><th>Additional requirement</th></tr></thead>
+        <tbody>
+          <tr><td>Windows</td><td>QGIS 3.44 LTR, QGIS 4.2</td><td>Microsoft Edge WebView2 Runtime, normally included with Windows 10 and 11.</td></tr>
+          <tr><td>macOS</td><td>QGIS 3.44 LTR, QGIS 4.2</td><td>A non-QGIS Python 3.10 or newer, for example from python.org or Homebrew. The Python 3.9 supplied by Apple's Command Line Tools is too old.</td></tr>
+          <tr><td>Ubuntu Linux 26.04 LTS</td><td>QGIS 3.44 LTR, QGIS 4.2</td><td>PyQt6 Qt WebEngine. On Ubuntu and Debian, install the <code>python3-pyqt6.qtwebengine</code> package. This is also needed with QGIS 3.44.</td></tr>
+        </tbody>
+      </table>
+      <div class="note"><p>You also need a Cyclomedia account with Street Smart access. QGIS 3.44 LTR or QGIS 4.x is required; older QGIS releases are not supported.</p></div>
+
+      <h2>Install from the QGIS Plugin Manager</h2>
+      <ol class="steps">
+        <li>In QGIS, open <strong>Plugins → Manage and Install Plugins…</strong></li>
+        <li>Search for <strong>Street Smart</strong>, select the plugin, and choose <strong>Install Plugin</strong>.</li>
+        <li>Open the <strong>Installed</strong> tab and confirm that Street Smart is enabled. The Street Smart toolbar appears straight away; no QGIS restart is needed, also when upgrading from an earlier version.</li>
+      </ol>
+      <figure>
+        <img alt="Street Smart plugin in the QGIS Plugin Manager" src="../_images/InstalledStreetSmartPlugin.png">
+        <figcaption>Street Smart enabled in the QGIS Plugin Manager.</figcaption>
+      </figure>
+
+      <h2>Install from a ZIP file</h2>
+      <p>Open <strong>Plugins → Manage and Install Plugins… → Install from ZIP</strong>, select the release ZIP (for example <code>Streetsmart_4.2.0.zip</code>), and choose <strong>Install Plugin</strong>. Use a packaged release ZIP rather than a ZIP of the source checkout. Installing over an earlier version keeps your settings. OAuth users upgrading from version 4.0.0 or earlier are asked to sign in once, because the plugin moves them to the current OAuth Client ID.</p>
+      <figure>
+        <img alt="Install a QGIS plugin from a ZIP file" src="../_images/PluginInstallFromZip.PNG">
+        <figcaption>Select the packaged Street Smart release ZIP.</figcaption>
+      </figure>
+
+      <h2>First-time viewer setup</h2>
+      <p>The plugin prepares the panorama viewer in the background.</p>
+      <ul>
+        <li><strong>Windows:</strong> the lightweight viewer integration is installed automatically when needed and uses WebView2.</li>
+        <li><strong>macOS:</strong> a private viewer environment is created under your user profile. Keep QGIS open until setup finishes. If no suitable external Python is found, install Python 3.10 or newer and try again.</li>
+        <li><strong>Linux:</strong> the viewer runs on PyQt6 Qt WebEngine, whichever QGIS version is used. If it is missing, the plugin names the package to install for your distribution.</li>
+      </ul>
+      <p>The viewer's browser data (cookies and cache) and the plugin's log files are kept in a per-user folder, so they survive plugin upgrades: <code>%LOCALAPPDATA%\streetsmart-qgis</code> on Windows, <code>~/Library/Application Support/streetsmart-qgis</code> on macOS, and <code>~/.local/share/streetsmart-qgis</code> on Linux.</p>
+
+      <h2>Network and proxy access</h2>
+      <p>For the simplest managed-network setup, allow HTTPS access to <code>*.cyclomedia.com</code>. The plugin uses Cyclomedia identity, configuration, Street Smart, and Atlas API services. During first-time viewer setup on Windows and macOS it also needs access to the Python Package Index (<code>pypi.org</code> and <code>files.pythonhosted.org</code>).</p>
+      <p>If direct internet access is blocked, configure an HTTP or SOCKS5 proxy in the QGIS network settings. The recording layer, session renewal, and account look-up go through QGIS's own network connection, so they use the QGIS proxy, SSL settings, and company certificates. Street Smart also passes the effective QGIS proxy to the panorama viewer and OAuth login window each time one starts; changes take effect the next time the window opens.</p>
+      <div class="warning"><p>The standalone panorama viewer and OAuth login windows do not yet support proxies that require a username and password. Proxies without authentication (HTTP and SOCKS5) are supported.</p></div>
+
+      <h2>Next step</h2>
+      <p>Continue with the <a href="user_manual.html#authentication">authentication instructions</a>, then add the Atlas Recording WFS layer.</p>
+    </section>
+  </main>
+  <nav class="bottomnav" aria-label="Page navigation"><p><a href="../index.html">← Overview</a><a href="user_manual.html">Next: User guide →</a></p></nav>
+  <footer class="footer">© 2026 Cyclomedia · Street Smart for QGIS documentation</footer>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use Cyclomedia Street Smart imagery, overlays, and measurements in QGIS.">
+  <title>User guide — Street Smart for QGIS</title>
+  <link rel="icon" type="image/png" href="../_static/favicon.png">
+  <link rel="stylesheet" href="../_static/haiku.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../_static/cyclomedia-logo.svg" alt="Cyclomedia"></a>
+    <h1>User guide</h1>
+    <h2>From sign-in to panoramas, overlays, and measurements.</h2>
+  </header>
+  <nav class="topnav" aria-label="Documentation">
+    <p><a href="../index.html">Overview</a><a href="installation.html">Installation</a><a href="user_manual.html" aria-current="page">User guide</a><a href="known_issues.html">Known issues</a></p>
+  </nav>
+  <main class="content">
+    <section>
+      <p class="eyebrow">Quick start</p>
+      <h1>Open your first panorama</h1>
+      <ol class="steps">
+        <li>Open <strong>Street Smart → Settings Street Smart Plugin</strong> and set up OAuth or username/password authentication.</li>
+        <li>Choose <strong>Add Atlas Recording WFS</strong>. The <code>CycloMedia Recording</code> layer is added to the project.</li>
+        <li>Zoom to 1:5,000 or closer so recording positions become visible.</li>
+        <li>Choose <strong>Select Cyclorama point</strong>, then click a recording or nearby location on the map.</li>
+      </ol>
+      <p>While the viewer starts, a loading window with the Cyclomedia logo and a progress bar shows its progress. It closes as soon as the panorama is on screen. If the viewer cannot start, the window closes and QGIS shows a message.</p>
+
+      <h2 id="authentication">Authentication</h2>
+      <h3>OAuth — recommended</h3>
+      <ol>
+        <li>Open the <strong>Login</strong> tab in the plugin settings.</li>
+        <li>Enable <strong>Use OAuth Authentication</strong>. Keep the default OAuth Client ID unless your organization supplied another one.</li>
+        <li>Choose <strong>Login using OAuth</strong> and complete the Cyclomedia sign-in window.</li>
+        <li>On the consent screen, select <strong>Allow offline access</strong>. This lets the session survive closing the viewer and restarting QGIS.</li>
+        <li>Confirm that the settings page shows <strong>Signed in as</strong> followed by your account name.</li>
+      </ol>
+      <p>The OAuth session is used for both the panorama viewer and Atlas Recording WFS requests. Choose <strong>Log out</strong> to clear it. If <strong>Allow offline access</strong> was not selected, the plugin warns you right after signing in that the session will end within the hour.</p>
+
+      <h3>Username and password</h3>
+      <p>Turn off <strong>Use OAuth Authentication</strong>, enter your Street Smart username and password, and choose <strong>OK</strong>. Both fields are required before the viewer or recording layer can open. A changed password takes effect immediately.</p>
+      <p>The username and password are never written into QGIS project files: the plugin adds them only to requests to the Cyclomedia recording service. When you open a project created with an earlier version, the plugin updates its recording layer and asks you to save the project.</p>
+      <div class="note"><p>If an action reports <strong>Please set up authentication</strong>, choose OK to return to the settings dialog.</p></div>
+
+      <h2 id="toolbar">Toolbar and menu</h2>
+      <ul>
+        <li><strong>Add Atlas Recording WFS:</strong> adds the recording-index layer used to locate panoramas.</li>
+        <li><strong>Select Cyclorama point:</strong> activates the map tool that opens or updates the Street Smart viewer.</li>
+        <li><strong>Add Overlay layers to Panorama Viewer:</strong> sends nearby visible vector data to the open viewer.</li>
+        <li><strong>Start Measure:</strong> captures Street Smart measurements in the active editable vector layer.</li>
+        <li><strong>Settings Street Smart Plugin:</strong> controls authentication, service URLs, and the recording filter.</li>
+        <li><strong>Show help:</strong> opens these static help pages. Its tooltip shows the installed plugin version.</li>
+      </ul>
+      <p>Buttons are greyed out until they can be used. <strong>Select Cyclorama point</strong> becomes available once a <code>CycloMedia Recording</code> layer is in the project. <strong>Add Overlay layers to Panorama Viewer</strong> and <strong>Start Measure</strong> become available while a panorama viewer is open.</p>
+      <figure>
+        <img alt="Street Smart buttons in the QGIS toolbar" src="../_images/Toolbar.PNG">
+        <figcaption>The Street Smart toolbar. The exact icon size follows your QGIS theme.</figcaption>
+      </figure>
+
+      <h2 id="recording-layer">Atlas Recording WFS</h2>
+      <p><strong>Add Atlas Recording WFS</strong> creates a layer named <code>CycloMedia Recording</code>, places it at the top of the layer tree, and replaces an older layer with the same name. The layer is visible at scales of 1:5,000 or closer.</p>
+      <p>The default service is <code>https://atlasapi.cyclomedia.com/api/recording/wfs</code>, requested as WFS 1.1.0 in <code>EPSG:4326</code>. The default filter includes current recordings only: <code>expiredAt is null</code>.</p>
+
+      <h2 id="panorama">Open and navigate panoramas</h2>
+      <p>Choose <strong>Select Cyclorama point</strong> and click on the QGIS map. Street Smart opens in a separate desktop window at the selected location. A cone on the map shows the recording position and viewing direction. Turning in the panorama updates the cone; the map re-centres only when the viewer moves to another recording.</p>
+      <p>The viewer uses the project coordinate reference system active when you select the point. After changing the project CRS, select a new point to restart the viewer with the new CRS.</p>
+
+      <h2 id="overlays">Show QGIS layers in Street Smart</h2>
+      <p>With the viewer open, turn on <strong>Add Overlay layers to Panorama Viewer</strong>. The plugin sends visible vector layers that are in scale range, excluding the recording layer. Features near the viewing cone—approximately 60 metres—are sent with their available symbology and refreshed as the cone moves.</p>
+      <p>Turn the command off to remove overlays. If you make another layer visible later, toggle the command off and on to send the updated set.</p>
+      <figure>
+        <img alt="Vector overlays displayed in a Street Smart panorama" src="../_images/WithOverlay.PNG">
+        <figcaption>QGIS vector data displayed as context in Street Smart.</figcaption>
+      </figure>
+
+      <h2 id="measurements">Create QGIS features from measurements</h2>
+      <ol>
+        <li>Select the destination point, line, or polygon vector layer in QGIS.</li>
+        <li>Open a panorama and choose <strong>Start Measure</strong>. The plugin starts editing the layer when possible.</li>
+        <li>Measure in Street Smart. The measurement tool follows the active layer geometry type.</li>
+        <li>Complete the measurement. The geometry is written to the active layer and the QGIS attribute form can open for the new feature.</li>
+        <li>Turn <strong>Start Measure</strong> off when finished. Closing the viewer also stops measurement mode.</li>
+      </ol>
+      <div class="warning"><p><strong>Check the active layer before measuring.</strong> It must be an editable vector layer with the geometry type you intend to capture.</p></div>
+      <ul>
+        <li>If a measurement cannot be saved—for example because <strong>Start Measure</strong> is not active, or the shape does not match the layer's geometry type—QGIS shows a message in the message bar.</li>
+        <li>On a layer without a Z (height) dimension, the measurement is saved without its height. A one-time message tells you when this happens; you can choose not to see it again.</li>
+        <li>Measurements made with the Height tool are saved as vertical lines.</li>
+      </ul>
+
+      <h2 id="settings">Settings reference</h2>
+      <ul>
+        <li><strong>Login:</strong> OAuth controls, session status, and the alternative username/password fields.</li>
+        <li><strong>Configuration:</strong> Cyclomedia configuration URL, Street Smart API URL, and Atlas Recording WFS URL. Leave <strong>Use default</strong> enabled unless your administrator supplies custom endpoints. There are no separate proxy settings: the plugin, the panorama viewer, and the OAuth login window use the proxy configured in <strong>Settings → Options → Network</strong>.</li>
+        <li><strong>Advanced Configuration:</strong> optional latitude and longitude precision thresholds added to the current-recordings filter; the values are kept across QGIS restarts.</li>
+        <li><strong>About:</strong> plugin ownership and version.</li>
+        <li><strong>Agreement:</strong> plugin license text.</li>
+      </ul>
+    </section>
+  </main>
+  <nav class="bottomnav" aria-label="Page navigation"><p><a href="installation.html">← Installation</a><a href="known_issues.html">Next: Known issues →</a></p></nav>
+  <footer class="footer">© 2026 Cyclomedia · Street Smart for QGIS documentation</footer>
+</body>
+</html>

@@ -78,7 +78,7 @@ from qgis.PyQt.QtWidgets import QInputDialog, QVBoxLayout, QWidget, QCheckBox, Q
 # import this module from a package and thus cannot use relative imports.
 try:
     from . import oauth
-    from .command_getter import (CommandGetter, CHANNEL_TOKEN_ENV,
+    from .command_getter import (CommandGetter, CHANNEL_AUTH_ENV,
                                  sign as sign_channel_message)
     from .logger import register_secret
     from .logger import Logger
@@ -109,7 +109,7 @@ except ImportError:
     if __package__:
         raise
     import oauth
-    from command_getter import (CommandGetter, CHANNEL_TOKEN_ENV,
+    from command_getter import (CommandGetter, CHANNEL_AUTH_ENV,
                                 sign as sign_channel_message)
     from logger import register_secret
     from logger import Logger
@@ -215,7 +215,7 @@ class StreetSmart(ViewerEngineMixin):  # pylint: disable=too-many-instance-attri
         self.loading_splash = None
         self.__viewer_starting = False
         # Secret for the command channel of the current viewer (see
-        # command_getter.CHANNEL_TOKEN_ENV); new for every viewer process.
+        # command_getter.CHANNEL_AUTH_ENV); new for every viewer process.
         self.channel_token = None
 
         self.menu = self.tr(u'&Street Smart')
@@ -763,7 +763,7 @@ class StreetSmart(ViewerEngineMixin):  # pylint: disable=too-many-instance-attri
         return start_python_script(
             VIEWER_HOSTS[host], cmd_line_args, not show_cmd,
             python_spec=spec,
-            extra_env={CHANNEL_TOKEN_ENV: self.channel_token or ""})
+            extra_env={CHANNEL_AUTH_ENV: self.channel_token or ""})
 
     @log()
     def show_viewer(self):

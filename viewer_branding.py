@@ -25,6 +25,7 @@ Python executable's Dock name and icon. This module changes only that native
 application identity; it has no QGIS dependency and is safe in the macOS
 sidecar environment.
 """
+import hashlib
 import inspect
 import logging
 import os
@@ -100,6 +101,11 @@ def _adhoc_sign(executable):
     still runs, which is why this went unnoticed until a python.org machine.
     Signing the Mach-O as a plain file leaves the Info.plist unbound, so no
     plist hash is checked. Failure here is not fatal: the caller validates.
+
+    `executable` must NOT be inside the bundle: at Contents/MacOS/<name>
+    codesign signs the whole bundle instead, which fails on the bundle's
+    pyvenv.cfg ("code object is not signed at all"), leaving the original
+    signature in place and the launcher SIGKILLed -- see _install_launcher.
     """
     try:
         subprocess.run(  # nosec B603 B607 - fixed OS binary, no shell
@@ -109,6 +115,42 @@ def _adhoc_sign(executable):
     except (OSError, subprocess.SubprocessError):
         logging.debug("Could not ad-hoc sign the Street Smart launcher",
                       exc_info=True)
+
+
+def _install_launcher(source, executable, staging):
+    """Puts an ad-hoc signed copy of the launcher `source` at `executable`.
+
+    The copy is signed in `staging`, outside the bundle, and then moved into
+    place; the signature is embedded in the file, so it survives the move.
+    Signing it in place makes codesign treat it as the bundle's main
+    executable and sign (and fail on) the whole bundle.
+
+    Signing changes the file, so it can no longer be compared with `source`.
+    A fingerprint of `source` in `staging` records what the installed copy
+    was made from; it is only redone when the base Python's launcher changes
+    or the copy was replaced by the fallback symlink.
+    """
+    with open(source, "rb") as handle:
+        content = handle.read()
+    fingerprint = hashlib.sha256(content).hexdigest()
+    marker = os.path.join(staging, "launcher.sha256")
+    if os.path.isfile(executable) and not os.path.islink(executable):
+        try:
+            with open(marker, "r", encoding="ascii") as handle:
+                if handle.read().strip() == fingerprint:
+                    return
+        except OSError:
+            pass
+
+    os.makedirs(staging, exist_ok=True)
+    staged = os.path.join(staging, APPLICATION_NAME)
+    with open(staged, "wb") as handle:
+        handle.write(content)
+    os.chmod(staged, 0o700)
+    _adhoc_sign(staged)
+    os.replace(staged, executable)
+    with open(marker, "w", encoding="ascii") as handle:
+        handle.write(fingerprint)
 
 
 def _launcher_runs(executable):
@@ -155,8 +197,9 @@ def macos_app_executable(python_executable):
     if sys.platform != "darwin":
         return python_executable
 
-    bundle = os.path.expanduser(
-        "~/Library/Application Support/streetsmart-qgis/Street Smart.app")
+    data = os.path.expanduser("~/Library/Application Support/streetsmart-qgis")
+    bundle = os.path.join(data, "Street Smart.app")
+    staging = os.path.join(data, "launcher")
     contents = os.path.join(bundle, "Contents")
     macos_directory = os.path.join(contents, "MacOS")
     resources = os.path.join(contents, "Resources")
@@ -198,10 +241,10 @@ def macos_app_executable(python_executable):
             "MacOS", "Python")
         copied = os.path.isfile(gui_launcher)
         if copied:
-            with open(gui_launcher, "rb") as handle:
-                _replace_file(executable, handle.read())
-            os.chmod(executable, 0o755)
-            _adhoc_sign(executable)
+            # Owner-only executable (see _install_launcher): the bundle lives
+            # in the user's own Application Support folder and is only ever
+            # started by that user.
+            _install_launcher(gui_launcher, executable, staging)
         else:
             # Non-framework Python installations have no GUI launcher. The
             # symlink still starts the viewer; the runtime AppKit fallback in

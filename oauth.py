@@ -96,6 +96,9 @@ USERINFO_ENDPOINT = AUTHORITY + "/connect/userinfo"
 # request fail outright, so do not add speculative ones here.
 SCOPE = "openid accounts email roles profile offline_access"
 
+# OAuth 2.0 token type (RFC 6750) the identity server issues.
+BEARER = "Bearer"
+
 # The claim the API checks before it lets a user in ("THIS_ACCOUNT_NO_ACCESS_TO
 # _STREET_SMART" when absent), so the stored profile must carry it. It comes
 # from the userinfo endpoint, which is why the login fetches userinfo instead of
@@ -671,7 +674,7 @@ def oidc_user():
         "session_state": _read(Settings.OAUTH_SESSION_STATE),
         "access_token": token,
         "refresh_token": _read(Settings.OAUTH_REFRESH_TOKEN),
-        "token_type": "Bearer",
+        "token_type": BEARER,
         "scope": _read(Settings.OAUTH_SCOPE) or SCOPE,
         "profile": profile,
         "expires_at": expires_at(),

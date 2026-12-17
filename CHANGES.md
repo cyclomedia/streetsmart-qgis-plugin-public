@@ -10,6 +10,30 @@ listed below; per-file notices in the source repeat the year and point here.
 
 ---
 
+## 4.2.1 — 2026-12-17
+
+**Plugin repository metadata.** `metadata.txt` no longer carries the
+deprecated `supportsQt6` flag; QGIS 4 support is declared by
+`qgisMaximumVersion=4.99.99` alone, as the QGIS plugin repository requires.
+The contact address is now info@cyclomedia.com.
+
+**Security scan hygiene.** Three lines the QGIS plugin repository's Bandit
+scan reported as findings were changed. None of them was an actual
+vulnerability. The name of the viewer channel's environment-variable constant
+is now `CHANNEL_AUTH_ENV` (the variable itself is still
+`STREETSMART_CHANNEL_TOKEN`). The OAuth token type `"Bearer"` is now a named
+constant. The macOS viewer launcher in the user's Application Support folder
+is made executable for its owner only (`0o700` instead of `0o755`).
+
+**macOS Dock name.** With a python.org Python the viewer was labelled
+"Python" in the Dock instead of "Street Smart". The launcher copied into the
+generated `Street Smart.app` was re-signed in place, where `codesign` treats
+it as the bundle's main executable and signs the whole bundle, which fails
+on the bundle's `pyvenv.cfg`. The unsigned copy was then killed at start,
+and the plugin fell back to plain Python. The copy is now signed outside the
+bundle and then moved in, and is re-signed only when the base Python's
+launcher changes.
+
 ## 4.2.0 — 2026-11-12
 
 **Linux viewer on machines without a GPU.** The panorama viewer stayed white

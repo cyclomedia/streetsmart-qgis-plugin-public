@@ -1,5 +1,17 @@
 # Street Smart QGIS Plugin — Release Notes
 
+## Version 4.2.1 (17 December 2026)
+
+Maintenance release for publication in the QGIS plugin repository.
+
+- macOS: the panorama viewer and sign-in window are labelled "Street Smart"
+  in the Dock and menu bar instead of "Python" with a python.org
+  Python.
+- Plugin metadata: updated contact address; QGIS 4 compatibility is now
+  declared through `qgisMaximumVersion` only (the deprecated `supportsQt6`
+  flag was removed).
+- The macOS viewer launcher is now executable by its owner only.
+
 ## Version 4.2.0 (12 November 2026)
 
 ### Compatibility

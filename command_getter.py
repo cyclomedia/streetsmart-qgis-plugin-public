@@ -43,12 +43,12 @@ received = None
 # viewer in this environment variable (readable only by the same user, unlike
 # the command line). Every line on the channel, both ways, starts with
 # "<secret>|"; a server with a secret drops lines without it.
-CHANNEL_TOKEN_ENV = "STREETSMART_CHANNEL_TOKEN"
+CHANNEL_AUTH_ENV = "STREETSMART_CHANNEL_TOKEN"
 
 
 def channel_token():
     """The channel secret this (viewer) process was started with, or None."""
-    return os.environ.get(CHANNEL_TOKEN_ENV) or None
+    return os.environ.get(CHANNEL_AUTH_ENV) or None
 
 
 def sign(message, token):

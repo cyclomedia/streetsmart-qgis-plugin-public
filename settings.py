@@ -194,6 +194,12 @@ class Settings:
     LATITUDE_PRECISION = "latitude_precision"
     LONGITUDE_PRECISION = "longitude_precision"
     HEIGHT_PRECISION = "height_precision"
+    # Units the viewer shows measurements in. The values are the Street Smart
+    # API's own (StreetSmartApi.Settings.UNIT_PREFERENCE).
+    DISPLAY_UNITS = "display_units"
+    DISPLAY_UNITS_DEFAULT = "default"  # the unit of the viewer's SRS
+    DISPLAY_UNITS_METER = "m"
+    DISPLAY_UNITS_FEET = "ft"
     ALL = [
         USERNAME, PASSWORD, API_KEY, USE_OAUTH, CLIENT_ID, LANGUAGE, USE_DEFAULT_CONFIGURATION_URL,
         CONFIGURATION_URL, USE_DEFAULT_STREETSMART_LOCATION,
@@ -202,7 +208,7 @@ class Settings:
         PROXY_EXCLUDED_URLS, PROXY_NO_PROXY_URLS, PROXY_ADDRESS, PROXY_PORT,
         BYPASS_PROXY_FOR_LOCAL_ADDRESSES, USE_DEFAULT_PROXY_CREDENTIALS,
         PROXY_USERNAME, PROXY_PASSWORD, PROXY_DOMAIN,LATITUDE_PRECISION,
-        LONGITUDE_PRECISION,HEIGHT_PRECISION,
+        LONGITUDE_PRECISION,HEIGHT_PRECISION, DISPLAY_UNITS,
     ]
     _parameter_to_defaults = {
         # pylint: disable=line-too-long
@@ -241,6 +247,7 @@ class Settings:
         LATITUDE_PRECISION: ["latitude_precision", "login", None],
         LONGITUDE_PRECISION: ["longitude_precision", "login", None],
         HEIGHT_PRECISION: ["height_precision", "login", None],
+        DISPLAY_UNITS: ["display_units", "measure", DISPLAY_UNITS_DEFAULT],
     }
 
     __instance = None

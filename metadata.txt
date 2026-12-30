@@ -5,7 +5,7 @@ name=Street Smart
 qgisMinimumVersion=3.44.0
 qgisMaximumVersion=4.99.99
 description=View and explore Cyclomedia Street Smart 360° panorama imagery directly in QGIS.
-version=4.2.1
+version=4.2.2
 author=Cyclomedia
 email=info@cyclomedia.com
 
@@ -32,7 +32,10 @@ about=This plugin integrates Cyclomedia Street Smart imagery into your QGIS work
 
 hasProcessingProvider=no
 # Uncomment the following line and add your changelog:
-changelog=4.2.1 (2026-12-17)
+changelog=4.2.2 (2026-12-30)
+      - New "Display units" setting: show measurements in the viewer in meter, feet or the default unit of the selected SRS
+
+      4.2.1 (2026-12-17)
       - Metadata updated for the QGIS plugin repository (contact address, QGIS 4 compatibility declaration)
       - macOS: the viewer shows "Street Smart" in the Dock and menu bar instead of "Python" (python.org Python)
       - Code hygiene for the plugin repository security scan; the macOS viewer launcher is now executable by its owner only

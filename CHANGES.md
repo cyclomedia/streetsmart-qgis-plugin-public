@@ -10,6 +10,14 @@ listed below; per-file notices in the source repeat the year and point here.
 
 ---
 
+## 4.2.2 — 2026-12-30
+
+**Display units.** Settings > Configuration has a new "Display units" option:
+the default unit of the selected SRS, meter or feet. It sets the units the
+panorama viewer shows measurements in, through the Street Smart API's
+`Settings.setUnitPreference`, and also applies to a viewer that is already
+open.
+
 ## 4.2.1 — 2026-12-17
 
 **Plugin repository metadata.** `metadata.txt` no longer carries the

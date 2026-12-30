@@ -1,5 +1,11 @@
 # Street Smart QGIS Plugin — Release Notes
 
+## Version 4.2.2 (30 December 2026)
+
+- New **Display units** option under **Settings > Configuration**: show
+  measurements in the panorama viewer in meter, feet, or the default unit of
+  the selected SRS. A change also applies to a viewer that is already open.
+
 ## Version 4.2.1 (17 December 2026)
 
 Maintenance release for publication in the QGIS plugin repository.

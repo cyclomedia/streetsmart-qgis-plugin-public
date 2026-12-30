@@ -96,7 +96,10 @@ function initApi(userSettings, addressSettings, configSettings) {
         console.log('Initializing Street Smart API with options:', initOptions);
 
         StreetSmartApi.init(initOptions).then(
-            apiInitialized,
+            function() {
+                setDisplayUnits(configSettings.displayUnits || 'default');
+                apiInitialized();
+            },
             function(err) {
                 console.log('Api: init: failed. Error: ', err);
                 alert('Api Init Failed!');
@@ -228,6 +231,21 @@ function startMeasure(geometryType) {
  */
 function stopMeasure() {
     StreetSmartApi.stopMeasurementMode();
+}
+
+/**
+ * Sets the units measurements are shown in
+ * @param {string} units 'default' (the unit of the SRS), 'm' or 'ft'
+ *
+ * Function is called from QGIS. An API version without this option, or a
+ * refused value, must not stop the viewer.
+ */
+function setDisplayUnits(units) {
+    try {
+        StreetSmartApi.Settings.setUnitPreference(units);
+    } catch (e) {
+        console.warn('Could not set the display units:', e);
+    }
 }
 
 /**

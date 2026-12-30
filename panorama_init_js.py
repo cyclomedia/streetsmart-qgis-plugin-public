@@ -56,6 +56,7 @@ def generate_init_javascript(settings):
     srs_code = config_settings.get('srs', '') or ''
     locale = config_settings.get('locale', '') or ''
     config_url = config_settings.get('configUrl', '') or ''
+    display_units = config_settings.get('displayUnits') or 'default'
     address_locale = address_settings.get('locale', 'en') or 'en'
     address_database = address_settings.get('database', 'Nokia') or 'Nokia'
 
@@ -247,6 +248,18 @@ def generate_init_javascript(settings):
                         window.__ssSyncOauthUser();
                     }}
                     console.log('Api: init: success!');
+
+                    // Units measurements are shown in: 'default' (the unit of
+                    // the SRS), 'm' or 'ft'. An API version without this
+                    // option, or a refused value, must not stop the viewer.
+                    window.setDisplayUnits = function(units) {{
+                        try {{
+                            StreetSmartApi.Settings.setUnitPreference(units);
+                        }} catch (e) {{
+                            console.warn('Could not set the display units:', e);
+                        }}
+                    }};
+                    window.setDisplayUnits({js_string(display_units)});
 
                     // Initialize overlay layers array
                     window.overlayLayers = [];

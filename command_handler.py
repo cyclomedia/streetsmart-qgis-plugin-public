@@ -129,6 +129,14 @@ def js_getmeasure(args):
     browser.ExecuteFunction("getMeasure")
 
 
+@log(level=logging.DEBUG)
+def js_displayunits(args):
+    """ Changes the units measurements are shown in
+    args in ['default', 'm', 'ft']
+    """
+    browser.ExecuteFunction("setDisplayUnits", args)
+
+
 @log(level=logging.INFO)
 def stopviewer(args):
     """Closes the browser"""
@@ -145,6 +153,7 @@ js_commands = {
     "restartmeasure": js_restartmeasure,
     "stopmeasure": js_stopmeasure,
     "getmeasure": js_getmeasure,
+    "displayunits": js_displayunits,
     "stopviewer": stopviewer,
 }
 

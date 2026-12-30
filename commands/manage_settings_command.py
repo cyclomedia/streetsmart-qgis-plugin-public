@@ -22,7 +22,7 @@
 import os
 import logging
 from qgis.PyQt.QtWidgets import (  # pylint: disable=no-name-in-module
-    QCheckBox, QDialog, QDialogButtonBox, QDoubleSpinBox, QFormLayout,
+    QCheckBox, QComboBox, QDialog, QDialogButtonBox, QDoubleSpinBox, QFormLayout,
     QGroupBox, QHBoxLayout, QLabel, QLineEdit, QMessageBox, QPushButton,
     QTabWidget, QTextEdit, QVBoxLayout,
 )
@@ -163,6 +163,15 @@ class SettingsDialog(QDialog):  # pylint: disable=too-few-public-methods
         oauth.cache_network_session()
         if self._streetsmart is not None:
             self._streetsmart.repair_recording_layer_authentication()
+            self.__send_display_units()
+
+    def __send_display_units(self):
+        ''' Applies changed display units to a viewer that is already open '''
+        units = self._new_settings.get(Settings.DISPLAY_UNITS)
+        if (units is not None
+                and units != self._old_settings[Settings.DISPLAY_UNITS]
+                and self._streetsmart.panorama_viewer_visible):
+            self._streetsmart.sendToViewer("displayunits|{}\n".format(units))
 
     def _create_login_tab(self):
         ''' Login '''
@@ -484,11 +493,34 @@ class SettingsDialog(QDialog):  # pylint: disable=too-few-public-methods
 
         return recording_wfs_groupbox
 
+    def __create_display_units_box(self):
+        """ Returns the groupbox with the units measurements are shown in """
+        groupbox = QGroupBox(tr("Display units"))
+        layout = QVBoxLayout()
+        combo = QComboBox()
+        combo.setObjectName("display_units")
+        combo.addItem(tr("Default unit from selected SRS"),
+                      Settings.DISPLAY_UNITS_DEFAULT)
+        combo.addItem(tr("Meter"), Settings.DISPLAY_UNITS_METER)
+        combo.addItem(tr("Feet"), Settings.DISPLAY_UNITS_FEET)
+        # An unknown saved value shows as the default (index 0).
+        combo.setCurrentIndex(max(0, combo.findData(
+            self._old_settings[Settings.DISPLAY_UNITS])))
+
+        def display_units_changed(_index):
+            self._new_settings[Settings.DISPLAY_UNITS] = combo.currentData()
+
+        combo.currentIndexChanged.connect(display_units_changed)
+        layout.addWidget(combo)
+        groupbox.setLayout(layout)
+        return groupbox
+
     def __create_configuration_tab(self):
         ''' Configuration '''
         main_groupbox = QGroupBox(tr("Configuration"))
         main_layout = QVBoxLayout()
 
+        main_layout.addWidget(self.__create_display_units_box())
         main_layout.addWidget(self.__create_configuration_box())
         main_layout.addWidget(self.__create_api_location_box())
         main_layout.addWidget(self.__create_recording_location_box())

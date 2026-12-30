@@ -112,6 +112,8 @@ class WindowLoadedHandler():  # pylint: disable=too-few-public-methods
         locale = self.__get_locale()
 
         configSettings["locale"] = locale
+        configSettings["displayUnits"] = qgis_settings[
+            self.settings.DISPLAY_UNITS].value
 
         # Use default values if None is set (when "use default" checkbox is checked)
         config_url = qgis_settings[self.settings.CONFIGURATION_URL].value
